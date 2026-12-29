@@ -25,6 +25,7 @@ class GuestTier(Enum):
     REGULAR = "regular"
     SILVER = "silver"
     GOLD = "gold"
+    PLATINUM = 'platinum'
 
 @dataclass
 class HotelRoom:
