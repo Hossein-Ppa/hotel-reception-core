@@ -15,6 +15,7 @@ class FolioBillingCalculator:
         GuestTier.SILVER: 0.05,
         GuestTier.GOLD: 0.15,
         GuestTier.PLATINUM: 0.20
+#just for confilict
     }
 
     @classmethod
