@@ -24,9 +24,7 @@ class FolioBillingCalculator:
         discount_rate = cls.TIER_DISCOUNTS.get(guest.tier, 0.0)
         
         # Room service and minibar not discounted; only room nights discounted
-        discountable_amount = sum(
-            c.amount for c in stay.charges if c.charge_type == FolioChargeType.ROOM_NIGHT
-        )
+        discountable_amount = sum(c.amount for c in stay.charges if c.charge_type in {FolioChargeType.ROOM_NIGHT, FolioChargeType.ROOM_SERVICE})
         discount_value = discountable_amount * discount_rate
         net_payable = (total_charges - discount_value) - stay.paid_deposit
         return round(net_payable, 2)
