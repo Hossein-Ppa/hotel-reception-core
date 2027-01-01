@@ -107,3 +107,9 @@ class FrontDeskManager:
         room.is_occupied = False
         room.housekeeping_status = HousekeepingStatus.DIRTY
         stay.is_checked_out = True
+
+    def get_incidental_charges(self, stay_id: str) -> List[FolioCharge]:
+    stay = next((s for s in self.active_stays if s.id == stay_id), None)
+    if not stay:
+        raise ValidationError("Guest stay not found.")
+    return [c for c in stay.charges if c.charge_type != FolioChargeType.ROOM_NIGHT]
