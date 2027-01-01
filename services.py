@@ -54,7 +54,8 @@ class FrontDeskManager:
         if room.is_occupied:
             raise RoomCollisionError(f"Room {room.room_number} is currently occupied.")
 
-
+        if room.housekeeping_status not in {HousekeepingStatus.CLEAN, HousekeepingStatus.INSPECTED}:
+            raise RoomNotReadyError(f"Room status is '{room.housekeeping_status.value}'. Cleaning required.")
 
         if nights <= 0:
             raise ValidationError("Stay must span at least 1 night.")
